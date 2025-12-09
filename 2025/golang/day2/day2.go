@@ -238,7 +238,6 @@ func part2opt2(fileName string) int {
 				right := iStr[half+j:]
 				mid := iStr[half-j : half+j]
 
-				//fmt.Println(iStr, half, j, left, right, "md", mid)
 				rightShift := iStr[half+j+1:]
 				// fixing odd flooring by ignoring middle index
 				if len(left) != len(right) {
@@ -247,29 +246,21 @@ func part2opt2(fileName string) int {
 
 						mid = iStr[half-j : half+j+1]
 						if len(mid) == 0 {
-							//fmt.Println("no mid", iStr)
 							mid = string(iStr[half])
 						}
 
 						if mid == left && mid == right && len(mid) != len(right) {
-							//fmt.Println("this is valid", iStr, mid, left, right)
 							sumInvalidIDs += i
 							break
 						} else if mid == left && mid == rightShift && len(mid)+len(left)+len(rightShift) == len(iStr) {
-							//fmt.Println("this is valid", iStr, mid, left, right)
 							sumInvalidIDs += i
 							break
 						}
 
 						substrings, isEqual := splitStrInNCharsReturnItAndIfEqual(left, len(mid))
 						if substrings[0] == mid && isEqual {
-							//fmt.Println("this is valid", iStr)
 							sumInvalidIDs += i
 							break
-						}
-						//_, isEqual := splitStrInNCharsReturnItAndIfEqual(iStr, testingLen)
-						if isEqual {
-							//fmt.Println("this should not be valid", iStr, mid, left, right, rightShift)
 						}
 					}
 					continue
@@ -277,13 +268,11 @@ func part2opt2(fileName string) int {
 				// even
 				if left == right {
 					if len(mid) == 0 {
-						//fmt.Println("valid", iStr, mid, left, right)
 						sumInvalidIDs += i
 						break
 					}
 					substrings, isEqual := splitStrInNCharsReturnItAndIfEqual(left, len(mid))
 					if substrings[0] == mid && isEqual {
-						//fmt.Println("this is valid", iStr)
 						sumInvalidIDs += i
 						break
 					}
