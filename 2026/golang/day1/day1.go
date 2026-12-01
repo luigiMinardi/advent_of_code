@@ -76,7 +76,7 @@ func (cc *ContainerCounter) AddUnInitializedHeap(id int) {
 }
 
 func part1() {
-	file, err := os.Open("example.txt")
+	file, err := os.Open("input.txt")
 	if err != nil {
 		fmt.Println(err)
 	}
