@@ -38,21 +38,12 @@ func findSquaresWithDiagonals(trees map[int]map[int]struct{}, width, height int)
 				}
 			}
 			for nextY := y + 1; nextY <= height; nextY++ {
-				fmt.Println("y, x", y, x)
 				for nextYx := 0; nextYx < x; nextYx++ { // top left y1, x4
-					fmt.Println("ny, nyx", nextY, nextYx)
 					if _, exists := trees[nextY][nextYx]; exists { // bottom left y2, x1
-						fmt.Println("Found first bro", nextY, nextYx)
 						xDiff := x - nextYx
 						yDiff := nextY - y
-						fmt.Println("y diff", yDiff) // 1
-						fmt.Println("x diff", xDiff) // 3
-						fmt.Println("search", nextY+xDiff, nextYx+yDiff)
 						if _, exists := trees[nextY+xDiff][nextYx+yDiff]; exists { // bottom right y4, x3
-							fmt.Println("Found second bro", nextYx+xDiff, yDiff)
-
 							if _, exists := trees[y+xDiff][x+yDiff]; exists { // top right
-								fmt.Println("found third")
 								squares += 1
 							}
 						}
@@ -66,7 +57,7 @@ func findSquaresWithDiagonals(trees map[int]map[int]struct{}, width, height int)
 
 func main() {
 	trees := make(map[int]map[int]struct{})
-	file, err := os.Open("example.txt")
+	file, err := os.Open("input.txt")
 	if err != nil {
 		fmt.Println(err)
 	}
@@ -74,11 +65,9 @@ func main() {
 
 	y := 0
 	width := -1
-	fmt.Println("0123456")
 	for scanner.Scan() {
 		text := scanner.Text()
 		width = len(text) - 1
-		fmt.Println(text, y)
 		for x, r := range text {
 			if r == '#' {
 				if trees[y] == nil {
@@ -90,6 +79,5 @@ func main() {
 		y++
 	}
 	y--
-	fmt.Println(trees)
 	fmt.Println(findSquaresWithDiagonals(trees, width, y))
 }
