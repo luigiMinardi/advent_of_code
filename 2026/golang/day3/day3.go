@@ -39,17 +39,16 @@ func findSquaresWithDiagonals(trees map[int]map[int]struct{}, width, height int)
 			}
 			for nextY := y + 1; nextY <= height; nextY++ {
 				fmt.Println("y, x", y, x)
-				fmt.Println("ny", nextY)
-				for nextYx := 0; nextYx < x; nextYx++ { // top left y0, x1
+				for nextYx := 0; nextYx < x; nextYx++ { // top left y1, x4
 					fmt.Println("ny, nyx", nextY, nextYx)
-					if _, exists := trees[nextY][nextYx]; exists { // bottom left y3, x0
+					if _, exists := trees[nextY][nextYx]; exists { // bottom left y2, x1
 						fmt.Println("Found first bro", nextY, nextYx)
 						xDiff := x - nextYx
 						yDiff := nextY - y
-						fmt.Println("y diff", yDiff) // 3
-						fmt.Println("x diff", xDiff) // 1
-						fmt.Println("search", nextY+xDiff, yDiff)
-						if _, exists := trees[nextY+xDiff][yDiff]; exists { // bottom right y4, x3
+						fmt.Println("y diff", yDiff) // 1
+						fmt.Println("x diff", xDiff) // 3
+						fmt.Println("search", nextY+xDiff, nextYx+yDiff)
+						if _, exists := trees[nextY+xDiff][nextYx+yDiff]; exists { // bottom right y4, x3
 							fmt.Println("Found second bro", nextYx+xDiff, yDiff)
 
 							if _, exists := trees[y+xDiff][x+yDiff]; exists { // top right
@@ -75,10 +74,11 @@ func main() {
 
 	y := 0
 	width := -1
+	fmt.Println("0123456")
 	for scanner.Scan() {
 		text := scanner.Text()
 		width = len(text) - 1
-		fmt.Println(text)
+		fmt.Println(text, y)
 		for x, r := range text {
 			if r == '#' {
 				if trees[y] == nil {
